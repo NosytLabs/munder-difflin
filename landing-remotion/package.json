@@ -29,6 +29,7 @@
   "overrides": {
     "@remotion/renderer": {
       "ws": "8.21.0"
-    }
+    },
+    "zod": "4.6.6"
   }
 }
