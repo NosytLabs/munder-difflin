@@ -86,7 +86,7 @@
       "@electron/rebuild": "$@electron/rebuild"
     },
     "localtunnel": {
-      "axios": "0.32.0"
+      "axios": "0.34.0"
     },
     "tunnelmole": {
       "axios": "1.20.0"
