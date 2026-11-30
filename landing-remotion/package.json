@@ -27,6 +27,9 @@
     "typescript": "^5.6.3"
   },
   "overrides": {
+    "@remotion/bundler": {
+      "webpack": "5.104.1"
+    },
     "@remotion/renderer": {
       "ws": "8.21.0"
     },
