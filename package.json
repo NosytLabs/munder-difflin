@@ -84,7 +84,7 @@
   "overrides": {
     "app-builder-lib": {
       "@electron/rebuild": "$@electron/rebuild",
-      "minimatch": "11.0.1"
+      "minimatch": "11.0.8"
     },
     "localtunnel": {
       "axios": "0.34.0"
@@ -111,9 +111,9 @@
     },
     "hono": "4.13.23",
     "@hono/node-server": "2.1.11",
-    "tar": "8.0.0",
+    "tar": "8.0.2",
     "@electron/universal": {
-      "minimatch": "11.0.1"
+      "minimatch": "11.0.8"
     }
   },
   "engines": {
