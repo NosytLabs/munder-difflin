@@ -19,9 +19,24 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const loadTs = require('./load-ts.cjs');
 
+// This test drives a real PTY, so it needs node-pty's native binding. That is
+// absent when dependencies were installed with --ignore-scripts (CI, until
+// the tar 8 / node-gyp packaging issue is resolved): stub the module so
+// pty.ts loads, and skip rather than fail in that environment.
+let PTY_AVAILABLE = true;
+try { require('node-pty'); } catch {
+  PTY_AVAILABLE = false;
+  const ptyPath = require.resolve('node-pty');
+  require.cache[ptyPath] = {
+    id: ptyPath, filename: ptyPath, loaded: true,
+    exports: { spawn: () => { throw new Error('node-pty native module unavailable in this test environment'); } }
+  };
+}
+
 const { PtyManager } = loadTs('src/main/pty.ts');
 
 const POSIX = process.platform !== 'win32';
+const SKIP = !POSIX ? 'POSIX only' : (!PTY_AVAILABLE ? 'node-pty native module unavailable (--ignore-scripts install)' : false);
 
 function waitForExit(mgr) {
   return new Promise((resolve) => {
@@ -29,7 +44,7 @@ function waitForExit(mgr) {
   });
 }
 
-test('a SIGILL death forwards the signal and the output that explains it', { skip: !POSIX }, async () => {
+test('a SIGILL death forwards the signal and the output that explains it', { skip: SKIP }, async () => {
   const mgr = new PtyManager();
   const done = waitForExit(mgr);
 
@@ -62,7 +77,7 @@ test('a SIGILL death forwards the signal and the output that explains it', { ski
   assert.ok((info.command ?? '').length > 0, 'the session is deleted before the handler, so command cannot be looked up later');
 });
 
-test('a clean exit reports no signal', { skip: !POSIX }, async () => {
+test('a clean exit reports no signal', { skip: SKIP }, async () => {
   const mgr = new PtyManager();
   const done = waitForExit(mgr);
 
@@ -79,7 +94,7 @@ test('a clean exit reports no signal', { skip: !POSIX }, async () => {
   assert.ok(!info.signal, 'a clean exit must not report a signal');
 });
 
-test('a non-zero exit is reported as a code, not a signal', { skip: !POSIX }, async () => {
+test('a non-zero exit is reported as a code, not a signal', { skip: SKIP }, async () => {
   const mgr = new PtyManager();
   const done = waitForExit(mgr);
 

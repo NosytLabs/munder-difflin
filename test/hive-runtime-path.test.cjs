@@ -20,6 +20,18 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const loadTs = require('./load-ts.cjs');
 
+// pty.ts imports node-pty at module load; its native binding is absent when
+// dependencies were installed with --ignore-scripts (CI, until the tar 8 /
+// node-gyp packaging issue is resolved). These tests exercise pure helpers,
+// never a real PTY spawn, so stub spawn only when the real module cannot load.
+try { require('node-pty'); } catch {
+  const ptyPath = require.resolve('node-pty');
+  require.cache[ptyPath] = {
+    id: ptyPath, filename: ptyPath, loaded: true,
+    exports: { spawn: () => { throw new Error('node-pty native module unavailable in this test environment'); } }
+  };
+}
+
 const { HiveManager } = loadTs('src/main/hive.ts');
 const { withHiveRuntimeFallback } = loadTs('src/main/pty.ts');
 

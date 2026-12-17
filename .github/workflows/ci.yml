@@ -38,6 +38,48 @@ jobs:
       - name: Release links consistent
         run: npm run check:links
 
+  tests:
+    name: Tests (shard ${{ matrix.shard }})
+    runs-on: ubuntu-latest
+    # The suite hung CI for over 40 minutes when first wired up (PR #12):
+    # `node --test test/*.test.cjs` runs files in parallel with no per-file
+    # bound and no way to name a hanging file. tools/ci-run-tests.cjs runs
+    # one file at a time with a 60s hard timeout, sharded across 8 jobs.
+    # Known-failing files are quarantined in tools/ci-test-quarantine.json
+    # and run non-gating in the job below instead of blocking merges.
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        # --ignore-scripts for the same tar 8 / node-gyp reason as Typecheck.
+        run: npm ci --ignore-scripts
+      - name: Run tests (shard ${{ matrix.shard }} of 8)
+        run: node tools/ci-run-tests.cjs --shard ${{ matrix.shard }} --shards 8
+
+  tests-quarantined:
+    name: Tests (quarantined, non-gating)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+      - name: Run quarantined tests
+        run: node tools/ci-run-tests.cjs --quarantined
+
   build:
     name: Build
     runs-on: macos-latest
