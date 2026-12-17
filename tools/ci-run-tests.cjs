@@ -67,10 +67,10 @@ function failureDigest(out) {
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i];
     if (/^not ok /.test(l) || l.includes('✗') || /^ {2}error:/.test(l) ||
-        /^# (tests|pass|fail) /.test(l) || /^FAIL /.test(l) || /Error:/.test(l)) {
+        /^# (tests|pass|fail) /.test(l) || /^#? ?FAIL /.test(l) || /Error:/.test(l)) {
       picked.push(l);
       // Plain-script tests print "FAIL  <name>" then the message indented.
-      if (/^FAIL /.test(l) && lines[i + 1]) picked.push(lines[i + 1]);
+      if (/^#? ?FAIL /.test(l) && lines[i + 1]) picked.push(lines[i + 1]);
     }
   }
   return picked.slice(0, 16).join('\n') || out.slice(-1200);
