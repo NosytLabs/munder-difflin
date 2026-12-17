@@ -26,7 +26,7 @@ interface NodeState {
 
 /**
  * FILE OPERATIONS (0.4.9 phase 9). Optional: the tree is a viewer without
- * them, which is what the dead FilesTab and any future read-only mount want.
+ * them, which is what a read-only mount wants.
  *
  * The tree owns the GESTURE (which row, what the person typed, when to
  * reload); the caller owns the ACTION, so the one place that knows about
@@ -56,7 +56,7 @@ export interface FileTreeProps {
    * ideIcons (files in the app's yellow), chevron carets, a hover ground, the
    * active row on the accent's soft tint with a yellow bar, and no per row
    * copy button (the context menu has Copy path). Without it the tree renders
-   * exactly as it did, which is what Classic's FilesTab still mounts.
+   * exactly as it did before.
    */
   dense?: boolean;
   /** A git letter per changed file (rel → M, A, D, R, ?), drawn at the row's

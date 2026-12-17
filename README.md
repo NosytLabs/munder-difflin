@@ -1,10 +1,8 @@
 <div align="center">
 
-<img src="./docs/media/og-landing.png" alt="Munder Difflin: coolest app to use agents. Run an office of AI agents on subscriptions you already pay for." width="900">
+<img src="./docs/media/og-landing.png" alt="Munder Difflin: run an office of AI agents on subscriptions you already pay for." width="900">
 
 # Munder Difflin
-
-### Coolest app to use agents
 
 Use the subscriptions you already pay for to run an office of AI agents on your own computer.<br>
 Works with Claude, ChatGPT, Grok, Gemini and more. Free and open source.
@@ -13,8 +11,6 @@ Works with Claude, ChatGPT, Grok, Gemini and more. Free and open source.
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-F4D35E.svg?style=flat-square&labelColor=6E1423"></a>
   <a href="./CHANGELOG.md"><img alt="Version: 0.6.0" src="https://img.shields.io/badge/version-0.6.0-F4D35E.svg?style=flat-square&labelColor=6E1423"></a>
   <img alt="Platform: macOS | Windows | Linux" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-F4F1EA.svg?style=flat-square&labelColor=6E1423">
-  <a href="./CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-F4D35E.svg?style=flat-square&labelColor=6E1423"></a>
-  <a href="https://discord.gg/SEDzP5ZPk5"><img alt="Discord" src="https://img.shields.io/badge/Discord-join%20the%20office-F4D35E.svg?style=flat-square&labelColor=6E1423"></a>
 </p>
 
 </div>
@@ -112,7 +108,7 @@ You need:
 - At least one engine CLI from the list above, signed in
 
 ```bash
-git clone https://github.com/HarnessMD/munder-difflin.git
+git clone https://github.com/NosytLabs/munder-difflin.git
 cd munder-difflin
 nvm use
 npm install        # rebuilds node-pty for Electron
@@ -120,6 +116,14 @@ npm run dev        # starts the app
 ```
 
 The first run walks you through setup, then you land on the floor with Michael at his desk.
+
+> [!WARNING]
+> Known issue: a full `npm install` currently fails in the `postinstall`
+> native rebuild. A security override forces `tar` 8 over the version
+> `node-gyp` expects, and `node-gyp` calls it in a way `tar` 8 rejects.
+> Until that is resolved upstream (or the override is revisited),
+> `npm ci --ignore-scripts` is enough for `npm run typecheck`, but
+> packaging a runnable app (`npm run dist`) is blocked.
 
 To make an app you can keep: `npm run dist` (current OS), or `dist:mac`, `dist:win`, `dist:linux`.
 The result is not signed, so macOS may ask you to right click it and choose **Open**, and Windows may
@@ -138,24 +142,16 @@ from the tokens in [`DESIGN.md`](./DESIGN.md).
 > moves, under `### Before` and `### After` in the PR template. A PR without them does not merge.
 > See [Evidence is mandatory](./CONTRIBUTING.md#evidence-is-mandatory).
 
-Small, self contained work is in
-[`good first issue`](https://github.com/HarnessMD/munder-difflin/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
-Questions, bugs or your own office: [Discord](https://discord.gg/SEDzP5ZPk5). Everyone whose code is
-in Munder Difflin is listed in [`CONTRIBUTORS.md`](./CONTRIBUTORS.md).
-
-<a href="./CONTRIBUTORS.md">
-  <img src="https://contrib.rocks/image?repo=HarnessMD/munder-difflin" alt="Munder Difflin contributors">
-</a>
+Everyone whose code is in Munder Difflin is listed in
+[`CONTRIBUTORS.md`](./CONTRIBUTORS.md). This repository is a fork; the
+upstream project is at
+[github.com/HarnessMD/munder-difflin](https://github.com/HarnessMD/munder-difflin).
 
 ## Telemetry
 
 A build sends anonymous usage counts (app opened, agent added, feature used) only when it was built
 with an analytics key. A build from this repository has no key and sends nothing. Never prompts,
 files or agent output. Details in [`TELEMETRY.md`](./TELEMETRY.md).
-
-## Munder Difflin Pro
-
-A paid edition with more, which is not open source, is at [munderdiffl.in](https://munderdiffl.in).
 
 ## License
 
