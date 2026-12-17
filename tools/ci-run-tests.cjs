@@ -62,13 +62,23 @@ function annotate(level, title, body) {
 }
 
 function failureDigest(out) {
-  const lines = out.split('\n').filter((l) =>
-    /^not ok /.test(l) || l.includes('✗') || /^ {2}error:/.test(l) || /^# (tests|pass|fail) /.test(l));
-  return lines.slice(0, 14).join('\n') || out.slice(-1200);
+  const lines = out.split('\n');
+  const picked = [];
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+    if (/^not ok /.test(l) || l.includes('✗') || /^ {2}error:/.test(l) ||
+        /^# (tests|pass|fail) /.test(l) || /^FAIL /.test(l) || /Error:/.test(l)) {
+      picked.push(l);
+      // Plain-script tests print "FAIL  <name>" then the message indented.
+      if (/^FAIL /.test(l) && lines[i + 1]) picked.push(lines[i + 1]);
+    }
+  }
+  return picked.slice(0, 16).join('\n') || out.slice(-1200);
 }
 
 let passed = 0;
 const failed = [];
+const nowPassing = [];
 for (const file of files) {
   const started = Date.now();
   const res = spawnSync(process.execPath, ['--test', path.join('test', file)], {
@@ -86,23 +96,25 @@ for (const file of files) {
   if (code === 0) {
     passed++;
     console.log(`PASS test/${file} (${secs}s)`);
-    if (quarantinedMode) {
-      annotate('warning', `test/${file} now passes`,
-        'This file is in tools/ci-test-quarantine.json but passes now; remove its entry so it gates again.');
-    }
+    if (quarantinedMode) nowPassing.push(file);
   } else {
     failed.push(file);
     console.log(`FAIL test/${file} exit=${code} (${secs}s)`);
     console.log(out.split('\n').slice(-60).join('\n'));
     if (quarantinedMode) {
-      annotate('warning', `test/${file} still failing (quarantined)`,
-        `${quarantine[file]}\n${failureDigest(out)}`);
+      // Collected into one summary annotation below: GitHub shows at most
+      // 10 annotations per step, so per-file warnings would hide most.
     } else {
       annotate('error', `test/${file} exit=${code}`, failureDigest(out));
     }
   }
 }
 
+if (quarantinedMode) {
+  annotate('warning', 'Quarantined tests summary',
+    `${failed.length} still failing: ${failed.join(', ') || 'none'}\n` +
+    `${nowPassing.length} now passing (remove from tools/ci-test-quarantine.json): ${nowPassing.join(', ') || 'none'}`);
+}
 console.log(`\n${passed} passed, ${failed.length} failed, ${files.length} files` +
   (quarantinedMode ? ' (quarantined, non-gating)' : ''));
 if (failed.length) console.log(`failed: ${failed.join(', ')}`);
