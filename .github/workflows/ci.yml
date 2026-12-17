@@ -58,463 +58,463 @@ jobs:
       - name: "test: agent-exit-record.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 0 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/agent-exit-record.test.cjs
+        run: node tools/ci-run-one-test.cjs test/agent-exit-record.test.cjs
       - name: "test: agent-exit-signal-e2e.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 1 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/agent-exit-signal-e2e.test.cjs
+        run: node tools/ci-run-one-test.cjs test/agent-exit-signal-e2e.test.cjs
       - name: "test: agent-provider.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 2 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/agent-provider.test.cjs
+        run: node tools/ci-run-one-test.cjs test/agent-provider.test.cjs
       - name: "test: agent-role.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 3 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/agent-role.test.cjs
+        run: node tools/ci-run-one-test.cjs test/agent-role.test.cjs
       - name: "test: agent-token-cap.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 4 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/agent-token-cap.test.cjs
+        run: node tools/ci-run-one-test.cjs test/agent-token-cap.test.cjs
       - name: "test: ansi-text.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 5 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/ansi-text.test.cjs
+        run: node tools/ci-run-one-test.cjs test/ansi-text.test.cjs
       - name: "test: app-key-guard.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 6 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/app-key-guard.test.cjs
+        run: node tools/ci-run-one-test.cjs test/app-key-guard.test.cjs
       - name: "test: arabic-terminal.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 7 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/arabic-terminal.test.cjs
+        run: node tools/ci-run-one-test.cjs test/arabic-terminal.test.cjs
       - name: "test: arabic-ui.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 0 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/arabic-ui.test.cjs
+        run: node tools/ci-run-one-test.cjs test/arabic-ui.test.cjs
       - name: "test: askme-order.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 1 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/askme-order.test.cjs
+        run: node tools/ci-run-one-test.cjs test/askme-order.test.cjs
       - name: "test: auto-mode-sandbox.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 2 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/auto-mode-sandbox.test.cjs
+        run: node tools/ci-run-one-test.cjs test/auto-mode-sandbox.test.cjs
       - name: "test: breaker.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 3 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/breaker.test.cjs
+        run: node tools/ci-run-one-test.cjs test/breaker.test.cjs
       - name: "test: broadcast-targets.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 4 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/broadcast-targets.test.cjs
+        run: node tools/ci-run-one-test.cjs test/broadcast-targets.test.cjs
       - name: "test: bundled-fonts.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 5 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/bundled-fonts.test.cjs
+        run: node tools/ci-run-one-test.cjs test/bundled-fonts.test.cjs
       - name: "test: claude-permissions-config.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 6 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/claude-permissions-config.test.cjs
+        run: node tools/ci-run-one-test.cjs test/claude-permissions-config.test.cjs
       - name: "test: cli-install-ladder.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 7 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/cli-install-ladder.test.cjs
+        run: node tools/ci-run-one-test.cjs test/cli-install-ladder.test.cjs
       - name: "test: codex-remote.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 0 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/codex-remote.test.cjs
+        run: node tools/ci-run-one-test.cjs test/codex-remote.test.cjs
       - name: "test: command-name-validation.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 1 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/command-name-validation.test.cjs
+        run: node tools/ci-run-one-test.cjs test/command-name-validation.test.cjs
       - name: "test: commit-graph.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 2 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/commit-graph.test.cjs
+        run: node tools/ci-run-one-test.cjs test/commit-graph.test.cjs
       - name: "test: compact-latch.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 3 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/compact-latch.test.cjs
+        run: node tools/ci-run-one-test.cjs test/compact-latch.test.cjs
       - name: "test: config-write-notify.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 4 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/config-write-notify.test.cjs
+        run: node tools/ci-run-one-test.cjs test/config-write-notify.test.cjs
       - name: "test: control.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 5 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/control.test.cjs
+        run: node tools/ci-run-one-test.cjs test/control.test.cjs
       - name: "test: cost-lifetime.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 6 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/cost-lifetime.test.cjs
+        run: node tools/ci-run-one-test.cjs test/cost-lifetime.test.cjs
       - name: "test: crush-provider-config.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 7 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/crush-provider-config.test.cjs
+        run: node tools/ci-run-one-test.cjs test/crush-provider-config.test.cjs
       - name: "test: engine-availability.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 0 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/engine-availability.test.cjs
+        run: node tools/ci-run-one-test.cjs test/engine-availability.test.cjs
       - name: "test: expand-tilde.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 1 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/expand-tilde.test.cjs
+        run: node tools/ci-run-one-test.cjs test/expand-tilde.test.cjs
       - name: "test: focus-mode.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 2 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/focus-mode.test.cjs
+        run: node tools/ci-run-one-test.cjs test/focus-mode.test.cjs
       - name: "test: fs-path-containment.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 3 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/fs-path-containment.test.cjs
+        run: node tools/ci-run-one-test.cjs test/fs-path-containment.test.cjs
       - name: "test: git-status-rename.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 4 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/git-status-rename.test.cjs
+        run: node tools/ci-run-one-test.cjs test/git-status-rename.test.cjs
       - name: "test: god-identity.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 5 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/god-identity.test.cjs
+        run: node tools/ci-run-one-test.cjs test/god-identity.test.cjs
       - name: "test: grok-usage-ledger.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 6 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/grok-usage-ledger.test.cjs
+        run: node tools/ci-run-one-test.cjs test/grok-usage-ledger.test.cjs
       - name: "test: harness-home-tilde.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 7 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/harness-home-tilde.test.cjs
+        run: node tools/ci-run-one-test.cjs test/harness-home-tilde.test.cjs
       - name: "test: harness-home.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 0 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/harness-home.test.cjs
+        run: node tools/ci-run-one-test.cjs test/harness-home.test.cjs
       - name: "test: hero-payload.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 1 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/hero-payload.test.cjs
+        run: node tools/ci-run-one-test.cjs test/hero-payload.test.cjs
       - name: "test: hire-import.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 2 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/hire-import.test.cjs
+        run: node tools/ci-run-one-test.cjs test/hire-import.test.cjs
       - name: "test: hire-queue.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 3 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/hire-queue.test.cjs
+        run: node tools/ci-run-one-test.cjs test/hire-queue.test.cjs
       - name: "test: hire-validator-parity.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 4 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/hire-validator-parity.test.cjs
+        run: node tools/ci-run-one-test.cjs test/hire-validator-parity.test.cjs
       - name: "test: hive-archived-recipient.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 5 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/hive-archived-recipient.test.cjs
+        run: node tools/ci-run-one-test.cjs test/hive-archived-recipient.test.cjs
       - name: "test: hive-cwd.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 6 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/hive-cwd.test.cjs
+        run: node tools/ci-run-one-test.cjs test/hive-cwd.test.cjs
       - name: "test: hive-generated-docs.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 7 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/hive-generated-docs.test.cjs
+        run: node tools/ci-run-one-test.cjs test/hive-generated-docs.test.cjs
       - name: "test: hive-hook-node.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 0 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/hive-hook-node.test.cjs
+        run: node tools/ci-run-one-test.cjs test/hive-hook-node.test.cjs
       - name: "test: hive-hop-cap.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 1 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/hive-hop-cap.test.cjs
+        run: node tools/ci-run-one-test.cjs test/hive-hop-cap.test.cjs
       - name: "test: hive-malformed-outbox.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 2 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/hive-malformed-outbox.test.cjs
+        run: node tools/ci-run-one-test.cjs test/hive-malformed-outbox.test.cjs
       - name: "test: hive-nudge.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 3 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/hive-nudge.test.cjs
+        run: node tools/ci-run-one-test.cjs test/hive-nudge.test.cjs
       - name: "test: hive-pi-bootstrap.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 4 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/hive-pi-bootstrap.test.cjs
+        run: node tools/ci-run-one-test.cjs test/hive-pi-bootstrap.test.cjs
       - name: "test: hive-pi-models.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 5 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/hive-pi-models.test.cjs
+        run: node tools/ci-run-one-test.cjs test/hive-pi-models.test.cjs
       - name: "test: hive-runtime-path.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 6 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/hive-runtime-path.test.cjs
+        run: node tools/ci-run-one-test.cjs test/hive-runtime-path.test.cjs
       - name: "test: hive-task-mutation.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 7 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/hive-task-mutation.test.cjs
+        run: node tools/ci-run-one-test.cjs test/hive-task-mutation.test.cjs
       - name: "test: hive-unknown-recipient.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 0 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/hive-unknown-recipient.test.cjs
+        run: node tools/ci-run-one-test.cjs test/hive-unknown-recipient.test.cjs
       - name: "test: hive-windows-prompt.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 1 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/hive-windows-prompt.test.cjs
+        run: node tools/ci-run-one-test.cjs test/hive-windows-prompt.test.cjs
       - name: "test: i18n-god-name.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 2 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/i18n-god-name.test.cjs
+        run: node tools/ci-run-one-test.cjs test/i18n-god-name.test.cjs
       - name: "test: ide-image.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 3 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/ide-image.test.cjs
+        run: node tools/ci-run-one-test.cjs test/ide-image.test.cjs
       - name: "test: ime-guard.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 4 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/ime-guard.test.cjs
+        run: node tools/ci-run-one-test.cjs test/ime-guard.test.cjs
       - name: "test: kg-core.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 5 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/kg-core.test.cjs
+        run: node tools/ci-run-one-test.cjs test/kg-core.test.cjs
       - name: "test: memory-rearm.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 6 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/memory-rearm.test.cjs
+        run: node tools/ci-run-one-test.cjs test/memory-rearm.test.cjs
       - name: "test: mempalace-device.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 7 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/mempalace-device.test.cjs
+        run: node tools/ci-run-one-test.cjs test/mempalace-device.test.cjs
       - name: "test: mine-ignore-sync.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 0 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/mine-ignore-sync.test.cjs
+        run: node tools/ci-run-one-test.cjs test/mine-ignore-sync.test.cjs
       - name: "test: model-catalog-remote.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 1 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/model-catalog-remote.test.cjs
+        run: node tools/ci-run-one-test.cjs test/model-catalog-remote.test.cjs
       - name: "test: model-catalog.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 2 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/model-catalog.test.cjs
+        run: node tools/ci-run-one-test.cjs test/model-catalog.test.cjs
       - name: "test: node-install.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 3 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/node-install.test.cjs
+        run: node tools/ci-run-one-test.cjs test/node-install.test.cjs
       - name: "test: office-gl-recovery.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 4 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/office-gl-recovery.test.cjs
+        run: node tools/ci-run-one-test.cjs test/office-gl-recovery.test.cjs
       - name: "test: osc-color-reply.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 5 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/osc-color-reply.test.cjs
+        run: node tools/ci-run-one-test.cjs test/osc-color-reply.test.cjs
       - name: "test: palace-reap.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 6 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/palace-reap.test.cjs
+        run: node tools/ci-run-one-test.cjs test/palace-reap.test.cjs
       - name: "test: pi-bridge.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 7 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/pi-bridge.test.cjs
+        run: node tools/ci-run-one-test.cjs test/pi-bridge.test.cjs
       - name: "test: pr-evidence-gate.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 0 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/pr-evidence-gate.test.cjs
+        run: node tools/ci-run-one-test.cjs test/pr-evidence-gate.test.cjs
       - name: "test: proc-kill.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 1 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/proc-kill.test.cjs
+        run: node tools/ci-run-one-test.cjs test/proc-kill.test.cjs
       - name: "test: provider-automation.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 2 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/provider-automation.test.cjs
+        run: node tools/ci-run-one-test.cjs test/provider-automation.test.cjs
       - name: "test: provider-config.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 3 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/provider-config.test.cjs
+        run: node tools/ci-run-one-test.cjs test/provider-config.test.cjs
       - name: "test: proxy-bridge-retry.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 4 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/proxy-bridge-retry.test.cjs
+        run: node tools/ci-run-one-test.cjs test/proxy-bridge-retry.test.cjs
       - name: "test: pty-env.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 5 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/pty-env.test.cjs
+        run: node tools/ci-run-one-test.cjs test/pty-env.test.cjs
       - name: "test: queue-delivery.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 6 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/queue-delivery.test.cjs
+        run: node tools/ci-run-one-test.cjs test/queue-delivery.test.cjs
       - name: "test: quit-sweep.electron.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 7 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/quit-sweep.electron.test.cjs
+        run: node tools/ci-run-one-test.cjs test/quit-sweep.electron.test.cjs
       - name: "test: realtime-findcard.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 0 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/realtime-findcard.test.cjs
+        run: node tools/ci-run-one-test.cjs test/realtime-findcard.test.cjs
       - name: "test: release-drop-reach.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 1 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/release-drop-reach.test.cjs
+        run: node tools/ci-run-one-test.cjs test/release-drop-reach.test.cjs
       - name: "test: release-drop.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 2 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/release-drop.test.cjs
+        run: node tools/ci-run-one-test.cjs test/release-drop.test.cjs
       - name: "test: release-notes.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 3 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/release-notes.test.cjs
+        run: node tools/ci-run-one-test.cjs test/release-notes.test.cjs
       - name: "test: renderer-sandbox.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 4 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/renderer-sandbox.test.cjs
+        run: node tools/ci-run-one-test.cjs test/renderer-sandbox.test.cjs
       - name: "test: restart-terminal-preserve.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 5 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/restart-terminal-preserve.test.cjs
+        run: node tools/ci-run-one-test.cjs test/restart-terminal-preserve.test.cjs
       - name: "test: roster-source.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 6 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/roster-source.test.cjs
+        run: node tools/ci-run-one-test.cjs test/roster-source.test.cjs
       - name: "test: roster.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 7 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/roster.test.cjs
+        run: node tools/ci-run-one-test.cjs test/roster.test.cjs
       - name: "test: settings-one-save.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 0 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/settings-one-save.test.cjs
+        run: node tools/ci-run-one-test.cjs test/settings-one-save.test.cjs
       - name: "test: skills-install.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 1 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/skills-install.test.cjs
+        run: node tools/ci-run-one-test.cjs test/skills-install.test.cjs
       - name: "test: skills.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 2 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/skills.test.cjs
+        run: node tools/ci-run-one-test.cjs test/skills.test.cjs
       - name: "test: slack-stop-persist.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 3 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/slack-stop-persist.test.cjs
+        run: node tools/ci-run-one-test.cjs test/slack-stop-persist.test.cjs
       - name: "test: slack-timeout.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 4 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/slack-timeout.test.cjs
+        run: node tools/ci-run-one-test.cjs test/slack-timeout.test.cjs
       - name: "test: slack.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 5 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/slack.test.cjs
+        run: node tools/ci-run-one-test.cjs test/slack.test.cjs
       - name: "test: task-ledger.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 6 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/task-ledger.test.cjs
+        run: node tools/ci-run-one-test.cjs test/task-ledger.test.cjs
       - name: "test: telemetry-forget-agent.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 7 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/telemetry-forget-agent.test.cjs
+        run: node tools/ci-run-one-test.cjs test/telemetry-forget-agent.test.cjs
       - name: "test: telemetry-funnel.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 0 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/telemetry-funnel.test.cjs
+        run: node tools/ci-run-one-test.cjs test/telemetry-funnel.test.cjs
       - name: "test: telemetry-message-count.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 1 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/telemetry-message-count.test.cjs
+        run: node tools/ci-run-one-test.cjs test/telemetry-message-count.test.cjs
       - name: "test: telemetry-session-fallback.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 2 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/telemetry-session-fallback.test.cjs
+        run: node tools/ci-run-one-test.cjs test/telemetry-session-fallback.test.cjs
       - name: "test: terminal-automation.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 3 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/terminal-automation.test.cjs
+        run: node tools/ci-run-one-test.cjs test/terminal-automation.test.cjs
       - name: "test: terminal-keys.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 4 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/terminal-keys.test.cjs
+        run: node tools/ci-run-one-test.cjs test/terminal-keys.test.cjs
       - name: "test: terminal-link-activation.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 5 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/terminal-link-activation.test.cjs
+        run: node tools/ci-run-one-test.cjs test/terminal-link-activation.test.cjs
       - name: "test: terminal-paths.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 6 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/terminal-paths.test.cjs
+        run: node tools/ci-run-one-test.cjs test/terminal-paths.test.cjs
       - name: "test: terminal-recovery.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 7 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/terminal-recovery.test.cjs
+        run: node tools/ci-run-one-test.cjs test/terminal-recovery.test.cjs
       - name: "test: terminal-selection.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 0 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/terminal-selection.test.cjs
+        run: node tools/ci-run-one-test.cjs test/terminal-selection.test.cjs
       - name: "test: theme-notify.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 1 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/theme-notify.test.cjs
+        run: node tools/ci-run-one-test.cjs test/theme-notify.test.cjs
       - name: "test: transcript-project-dir.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 2 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/transcript-project-dir.test.cjs
+        run: node tools/ci-run-one-test.cjs test/transcript-project-dir.test.cjs
       - name: "test: transcript-usage.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 3 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/transcript-usage.test.cjs
+        run: node tools/ci-run-one-test.cjs test/transcript-usage.test.cjs
       - name: "test: tui-theme-hint.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 4 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/tui-theme-hint.test.cjs
+        run: node tools/ci-run-one-test.cjs test/tui-theme-hint.test.cjs
       - name: "test: update-applied.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 5 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/update-applied.test.cjs
+        run: node tools/ci-run-one-test.cjs test/update-applied.test.cjs
       - name: "test: update-badge-acknowledgement.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 6 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/update-badge-acknowledgement.test.cjs
+        run: node tools/ci-run-one-test.cjs test/update-badge-acknowledgement.test.cjs
       - name: "test: update-state.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 7 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/update-state.test.cjs
+        run: node tools/ci-run-one-test.cjs test/update-state.test.cjs
       - name: "test: voice-messages.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 0 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/voice-messages.test.cjs
+        run: node tools/ci-run-one-test.cjs test/voice-messages.test.cjs
       - name: "test: webhook-endpoints.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 1 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/webhook-endpoints.test.cjs
+        run: node tools/ci-run-one-test.cjs test/webhook-endpoints.test.cjs
       - name: "test: weekly-schedule.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 2 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/weekly-schedule.test.cjs
+        run: node tools/ci-run-one-test.cjs test/weekly-schedule.test.cjs
       - name: "test: win-cmd-shim.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 3 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/win-cmd-shim.test.cjs
+        run: node tools/ci-run-one-test.cjs test/win-cmd-shim.test.cjs
       - name: "test: windows-command-fallback.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 4 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/windows-command-fallback.test.cjs
+        run: node tools/ci-run-one-test.cjs test/windows-command-fallback.test.cjs
       - name: "test: worker-inbox-settle.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 5 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/worker-inbox-settle.test.cjs
+        run: node tools/ci-run-one-test.cjs test/worker-inbox-settle.test.cjs
       - name: "test: worker-launch.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 6 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/worker-launch.test.cjs
+        run: node tools/ci-run-one-test.cjs test/worker-launch.test.cjs
       - name: "test: worker-permission-parity.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 7 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/worker-permission-parity.test.cjs
+        run: node tools/ci-run-one-test.cjs test/worker-permission-parity.test.cjs
       - name: "test: worker-wake-stall.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 0 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/worker-wake-stall.test.cjs
+        run: node tools/ci-run-one-test.cjs test/worker-wake-stall.test.cjs
       - name: "test: worker-wake.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 1 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/worker-wake.test.cjs
+        run: node tools/ci-run-one-test.cjs test/worker-wake.test.cjs
       - name: "test: worktree-deps.test.cjs"
         if: ${{ always() && steps.install.outcome == 'success' && matrix.shard == 2 }}
         timeout-minutes: 2
-        run: timeout --signal=KILL 60s node --test test/worktree-deps.test.cjs
+        run: node tools/ci-run-one-test.cjs test/worktree-deps.test.cjs
 
   build:
     name: Build
