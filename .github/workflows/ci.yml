@@ -9,7 +9,11 @@ on:
 jobs:
   typecheck:
     name: Typecheck
-    runs-on: macos-latest
+    # tsc + the release-links check need no macOS APIs and install with
+    # --ignore-scripts, so this runs on Ubuntu: macOS runners queue for a
+    # long time on this repo and have repeatedly never started. The Build
+    # job below stays on macOS, where the native rebuild matters.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
