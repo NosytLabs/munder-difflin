@@ -20,6 +20,11 @@ require.cache[electron] = {
   exports: { app: { getPath: () => userData } }
 };
 
+// config.ts resolves userData through src/core/paths now (the host registers
+// it with setOfficePaths() at start); register the same throwaway root here.
+const { setOfficePaths } = loadTs('src/core/paths.ts');
+setOfficePaths({ userData: () => userData, bundled: (name) => path.join(__dirname, '..', name) });
+
 const { readConfig, setAgentTokenCap, writeConfig } = loadTs('src/main/config.ts');
 
 test.after(() => fs.rmSync(userData, { recursive: true, force: true }));

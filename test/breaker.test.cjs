@@ -18,18 +18,11 @@
  */
 
 const assert = require('node:assert');
-const fs = require('node:fs');
-const os = require('node:os');
-const path = require('node:path');
-const ts = require('typescript');
+const loadTs = require('./load-ts.cjs');
 
-const SRC = path.join(__dirname, '..', 'src', 'main', 'breaker.ts');
-const out = fs.mkdtempSync(path.join(os.tmpdir(), 'breaker-'));
-const js = ts.transpileModule(fs.readFileSync(SRC, 'utf8'), {
-  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 }
-}).outputText;
-fs.writeFileSync(path.join(out, 'breaker.js'), js, 'utf8');
-const { CircuitBreaker } = require(path.join(out, 'breaker.js'));
+// breaker.ts imports ./tokenUsage, so it no longer transpiles standalone into
+// a temp dir; load it (and its local imports) through the shared harness.
+const { CircuitBreaker } = loadTs('src/main/breaker.ts');
 
 let failures = 0;
 function test(name, fn) {

@@ -32,6 +32,11 @@ require.cache[electron] = {
   exports: { app: { getPath: () => userData } }
 };
 
+// config.ts resolves userData through src/core/paths now (the host registers
+// it with setOfficePaths() at start); register the same throwaway root here.
+const { setOfficePaths } = loadTs('src/core/paths.ts');
+setOfficePaths({ userData: () => userData, bundled: (name) => path.join(__dirname, '..', name) });
+
 const { ensureHarnessHome, writeConfig, readConfig } = loadTs('src/main/config.ts');
 
 const HOME = os.homedir();
