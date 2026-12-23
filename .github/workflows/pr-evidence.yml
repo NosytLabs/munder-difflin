@@ -39,6 +39,7 @@ jobs:
   evidence:
     name: Before / after evidence
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/github-script@v7
         with:
