@@ -5,6 +5,7 @@ on:
     branches: [main, 'release/**']
   pull_request:
     branches: [main, 'release/**']
+  workflow_dispatch:
 
 # A new push supersedes the previous run for the same branch/PR. Without
 # this, superseded runs (including the queued macOS Build job) kept
