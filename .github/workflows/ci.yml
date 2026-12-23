@@ -6,6 +6,13 @@ on:
   pull_request:
     branches: [main, 'release/**']
 
+# A new push supersedes the previous run for the same branch/PR. Without
+# this, superseded runs (including the queued macOS Build job) kept
+# holding runners and queue slots to completion.
+concurrency:
+  group: ci-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
 jobs:
   typecheck:
     name: Typecheck
@@ -14,6 +21,7 @@ jobs:
     # long time on this repo and have repeatedly never started. The Build
     # job below stays on macOS, where the native rebuild matters.
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -83,6 +91,13 @@ jobs:
   build:
     name: Build
     runs-on: macos-latest
+    # macOS runners queue for a very long time on this repo (the Dec 17
+    # main run was still queued days later), and this job is
+    # continue-on-error, so running it on every PR push only stalls the
+    # run's completion. It still runs on pushes to main/release/**,
+    # where the native rebuild signal matters before a tag.
+    if: github.event_name == 'push'
+    timeout-minutes: 30
     # Build exercises the native node-pty rebuild; allowed to fail without blocking.
     continue-on-error: true
     steps:
