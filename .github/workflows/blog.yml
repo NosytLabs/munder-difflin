@@ -35,17 +35,24 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: blog-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
 jobs:
   build:
     # Named so it can never be mistaken for CI's required "Build" check.
     name: Built blog is current
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: npm
+          cache-dependency-path: blog/package-lock.json
 
       - name: Install + build blog
         working-directory: blog
