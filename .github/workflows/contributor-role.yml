@@ -31,6 +31,7 @@ jobs:
   grant:
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: grant "employee of the month"
         env:
